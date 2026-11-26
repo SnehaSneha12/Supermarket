@@ -1,0 +1,22 @@
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.product-card{position:relative;background:#fffef7;border:1px solid #e6ebd6;border-radius:18px;padding:10px;transition:transform .3s,box-shadow .3s}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px #254d3222}
+.pc-photo{position:relative;display:block;aspect-ratio:1/.85;border-radius:12px;overflow:hidden;background:#eef2de}
+.pc-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.product-card:hover .pc-photo img{transform:scale(1.07)}
+.pc-tag{position:absolute;top:10px;left:10px;background:#dfeab9;color:var(--deep);font-size:9px;font-weight:800;padding:5px 9px;border-radius:5px}
+.pc-tag.sale{background:var(--red);color:#fff}
+.pc-heart{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;color:var(--deep)}
+.pc-heart.on svg{fill:var(--red);color:var(--red)}
+.pc-body{padding:12px 6px 4px}
+.pc-meta{display:flex;justify-content:space-between;font-size:11px;color:#7a8a76}
+.pc-body h3{font-size:19px;margin:6px 0 4px}
+.pc-body p{font-size:12px;line-height:1.6;color:var(--muted);margin:0 0 12px;min-height:38px}
+.pc-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #edf0e2;padding-top:12px}
+.pc-foot b{font:800 19px 'DM Sans'}.pc-foot s{font-size:11px;font-weight:500;color:#9aa492;margin-left:6px}
+.pc-foot small{display:block;font-size:10px;color:#7a8a76;margin-top:2px}
+.btn-add{display:flex;align-items:center;gap:5px;border:2px solid var(--deep);background:transparent;color:var(--deep);border-radius:8px;padding:9px 12px;font-size:12px;font-weight:800;transition:.2s}
+.btn-add:hover{background:var(--deep);color:#fff}
+@media(max-width:1000px){.product-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.product-grid{grid-template-columns:repeat(2,1fr);gap:10px}.pc-body h3{font-size:16px}.pc-foot{flex-direction:column;align-items:stretch;gap:10px}}
+@media(max-width:430px){.product-grid{grid-template-columns:1fr}}

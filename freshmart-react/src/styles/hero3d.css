@@ -1,0 +1,63 @@
+/* ===== Hero 3D upgrade + blurred 3D background (imports after effects.css) ===== */
+
+/* ---- hero layers ---- */
+.hero::before{z-index:1}
+.hero-copy{position:relative;z-index:2}
+.hero-art{z-index:2;animation:artIn 1s cubic-bezier(.2,.9,.3,1) both}
+.hero-bar{z-index:4;padding:8px 14px;border-radius:40px;background:#ffffff48;border:1px solid #ffffff90;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hero .deco{z-index:3;animation:decoIn .9s cubic-bezier(.2,1.4,.3,1) both}
+@keyframes artIn{from{opacity:0;transform:perspective(1100px) rotateY(-65deg) translateX(90px) scale(.8)}}
+@keyframes decoIn{from{opacity:0;scale:.2;rotate:-90deg}}
+.app:not(.ready) .hero .deco{animation-play-state:paused}
+
+/* colour wipe: the new slide colour grows out from the picture */
+.hero-wipe{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(135deg,var(--nbg),#fff 140%);animation:wipe 1s cubic-bezier(.6,0,.2,1) both}
+@keyframes wipe{from{clip-path:circle(0% at 76% 50%)}to{clip-path:circle(150% at 76% 50%)}}
+.hero-glow{position:absolute;z-index:0;border-radius:50%;filter:blur(60px);pointer-events:none;background:var(--acc);opacity:.3;animation:glowFloat 9s ease-in-out infinite alternate}
+.hero-glow.g1{width:340px;height:340px;right:6%;top:-12%}
+.hero-glow.g2{width:260px;height:260px;left:32%;bottom:-14%;background:#f2c94c;opacity:.24;animation-delay:-4s}
+@keyframes glowFloat{to{transform:translate(40px,30px) scale(1.25)}}
+
+/* giant outlined slide name behind the picture */
+.hero-word{position:absolute;right:1%;bottom:5%;z-index:1;pointer-events:none;text-transform:uppercase;font:700 clamp(80px,13vw,180px)/1 Fraunces,Georgia,serif;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--deep) 24%,transparent);animation:wordSlide 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wordSlide{from{opacity:0;transform:perspective(800px) translateX(140px) rotateY(-45deg)}}
+
+/* ---- true 3D ring of products (front items pass in front of the picture, back items behind it) ---- */
+.hero-main{transform:translateZ(40px)}
+.halo{position:absolute;inset:0;margin:auto;height:88%;aspect-ratio:1;border-radius:50%;border:2px dashed color-mix(in srgb,var(--acc) 55%,transparent);pointer-events:none;animation:haloA 18s linear infinite}
+.halo.h2{height:66%;border-style:solid;border-width:1px;animation:haloB 14s linear infinite}
+@keyframes haloA{from{transform:rotateX(72deg) rotateZ(0)}to{transform:rotateX(72deg) rotateZ(360deg)}}
+@keyframes haloB{from{transform:rotateX(58deg) rotateY(18deg) rotateZ(360deg)}to{transform:rotateX(58deg) rotateY(18deg) rotateZ(0)}}
+.orbit{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-16deg) translateZ(40px);animation:ringSpin 26s linear infinite}
+@keyframes ringSpin{from{transform:rotateX(-16deg) translateZ(40px) rotateY(0deg)}to{transform:rotateX(-16deg) translateZ(40px) rotateY(360deg)}}
+.orbit-item{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotateY(var(--a)) translateZ(var(--r,200px));transform-style:preserve-3d}
+.oi{position:absolute;left:-34px;top:-34px;width:68px;height:68px;border-radius:50%;overflow:hidden;border:3px solid #fff;background:#fff;box-shadow:0 16px 26px #0003;rotate:none;animation:ringCounter 26s linear infinite}
+@keyframes ringCounter{from{transform:rotateY(calc(var(--a)*-1)) rotateX(16deg)}to{transform:rotateY(calc(var(--a)*-1 - 360deg)) rotateX(16deg)}}
+
+/* progress line on the active slide tab (restarts every 3 seconds) */
+.slide-tabs button{position:relative;overflow:hidden}
+.slide-tabs button.active::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--yellow);transform-origin:left;animation:tabFill 3s linear both}
+.hero.held .slide-tabs button.active::after{display:none}
+@keyframes tabFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ticker dots (drawn with CSS, no symbols) */
+.ribbon span::before{content:'';display:inline-block;width:6px;height:6px;margin-right:12px;border-radius:50%;background:#f2c94c;vertical-align:middle}
+
+/* ---- blurred 3D background ---- */
+.aurora{position:absolute;inset:-25%;background:conic-gradient(from 0deg at 50% 50%,#d7ed9a66,#f2c94c33,#8fcf7a55,#bfe8d066,#ffd9b844,#d7ed9a66);filter:blur(90px);animation:auroraSpin 50s linear infinite}
+@keyframes auroraSpin{to{transform:rotate(360deg)}}
+.bb4{width:340px;height:340px;right:18%;top:-8%}.bb4 i{background:#bfe8d077;animation-delay:-7s}
+.sph{width:var(--sz,120px);height:var(--sz,120px)}
+.sph em{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffffffcc,#d7ed9a88 38%,#2b7a5044 100%);filter:blur(3px);box-shadow:inset -14px -18px 34px #1b5a3b26,0 34px 60px #1b5a3b1a;animation:sphereFloat 12s ease-in-out infinite}
+.sph.s1{--sz:150px;left:3%;top:18%}.sph.s2{--sz:100px;right:4%;top:30%}.sph.s2 em{animation-delay:-4s;background:radial-gradient(circle at 30% 25%,#fff,#f2c94c77 40%,#c9822b33 100%)}
+.sph.s3{--sz:130px;left:7%;bottom:8%}.sph.s3 em{animation-delay:-8s;filter:blur(7px)}.sph.s4{--sz:170px;right:9%;bottom:14%}.sph.s4 em{animation-delay:-2s;filter:blur(9px)}
+@keyframes sphereFloat{50%{transform:translateY(-34px) rotate(8deg) scale(1.06)}}
+
+/* depth-of-field fruits + frosted glass */
+.deco.dof .deco-hit svg{filter:blur(4px) drop-shadow(0 20px 16px #102a1c30);opacity:.92}
+.stat,.review-card,.flip-front{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.product-card,.deal-card{background:#fffef7e6}
+
+@media(max-width:950px){.orbit-item{--r:160px}.oi{width:56px;height:56px;left:-28px;top:-28px}.hero-word{font-size:clamp(70px,16vw,120px)}.sph{display:none}}
+@media(max-width:650px){.orbit-item{--r:118px}.oi{width:46px;height:46px;left:-23px;top:-23px}.hero-bar{padding:6px 10px}.hero-word{display:none}}
+@media(prefers-reduced-motion:reduce){.orbit,.oi,.halo,.aurora,.sph em,.hero-glow,.hero-wipe{animation:none}.hero-art,.hero .deco,.hero-word{animation:none}}

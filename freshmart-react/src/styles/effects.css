@@ -1,0 +1,141 @@
+/* ===== Freshmart effects: opening intro, 3D background, animated headings, new sections ===== */
+
+/* ---------- opening intro ---------- */
+.intro{position:fixed;inset:0;z-index:999;display:grid;place-items:center;overflow:hidden}
+.intro-panel{position:absolute;top:0;bottom:0;width:50.3%;background:linear-gradient(160deg,#0f3d29,#1f6b45 70%,#2b7a50);background-size:200% 100%;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.intro-panel.left{left:0;background-position:0 0}.intro-panel.right{right:0;background-position:100% 0}
+.intro.out .left{transform:translateX(-102%)}.intro.out .right{transform:translateX(102%)}
+.intro-core{position:relative;z-index:2;text-align:center;color:#fff;transition:opacity .45s,transform .7s}
+.intro.out .intro-core{opacity:0;transform:scale(1.25)}
+.intro-logo{position:relative;width:150px;height:150px;margin:0 auto 22px}
+.intro-logo img{width:100%;height:100%;border-radius:50%;background:#fff;object-fit:contain;box-shadow:0 20px 50px #0006;animation:logoIn 1.1s cubic-bezier(.2,1.4,.3,1) both,logoSway 5s ease-in-out 1.1s infinite}
+.intro .ring{position:absolute;inset:-12px;border:2px solid #ffffff66;border-radius:50%;animation:ringPulse 2.2s ease-out infinite}.intro .r2{animation-delay:1.1s}
+.intro-word{display:flex;justify-content:center;margin:0;font:700 clamp(44px,9vw,78px) Fraunces,Georgia,serif;letter-spacing:-.02em;color:#fff;perspective:600px}
+.intro-word span{display:inline-block;animation:letter .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.55s + var(--i)*.07s)}.intro-word .g{color:#d7ed9a}
+.intro-core p{margin:10px 0 0;font-size:11px;font-weight:800;letter-spacing:.32em;color:#bfe08a;opacity:0;animation:fadeUp .6s 1.4s both}
+.intro-bar{width:210px;height:4px;border-radius:4px;background:#ffffff30;margin:26px auto 0;overflow:hidden}
+.intro-bar i{display:block;height:100%;background:#f2c94c;transform-origin:left;animation:load 2.5s ease-in-out both}
+.intro-fruits{position:absolute;inset:0;z-index:1;transition:opacity .4s}.intro.out .intro-fruits{opacity:0}
+.intro-fruit{position:absolute;width:clamp(56px,9vw,110px);filter:drop-shadow(0 18px 14px #0005);opacity:0;animation:fruitIn 1s cubic-bezier(.2,1.3,.3,1) both,bob 4.5s ease-in-out infinite}
+.f1{left:12%;top:16%}.f2{right:14%;top:12%}.f3{left:20%;bottom:16%}.f4{right:20%;bottom:20%}.f5{left:6%;top:50%}.f6{right:7%;top:46%}.f7{left:42%;top:7%}.f8{right:38%;bottom:6%}
+.intro-skip{position:absolute;right:22px;top:22px;z-index:3;border:1px solid #ffffff66;background:#ffffff1a;color:#fff;border-radius:30px;padding:8px 16px;font-size:12px;font-weight:700}
+.intro-skip:hover{background:#fff;color:#123b29}
+@keyframes logoIn{from{opacity:0;transform:scale(.2) rotateY(-180deg)}}
+@keyframes logoSway{50%{transform:rotateY(14deg) rotateX(6deg)}}
+@keyframes ringPulse{from{transform:scale(.85);opacity:1}to{transform:scale(1.8);opacity:0}}
+@keyframes letter{from{opacity:0;transform:translateY(46px) rotateX(-90deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fruitIn{from{opacity:0;transform:translateY(80px) scale(.3) rotate(-60deg)}to{opacity:1}}
+@keyframes bob{50%{translate:0 -14px}}
+
+/* hero entrance waits for the intro to finish */
+.app:not(.ready) .hero-copy,.app:not(.ready) .hero-art,.app:not(.ready) .hero .w{animation-play-state:paused}
+
+/* ---------- page-wide soft blobs (same palette) ---------- */
+.bg-blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg-blobs span{position:absolute;display:block}
+.bg-blobs i{display:block;width:100%;height:100%;border-radius:50%;filter:blur(70px);animation:drift 16s ease-in-out infinite alternate}
+.bb1{width:460px;height:460px;left:-120px;top:12%}.bb1 i{background:#d7ed9a99}
+.bb2{width:420px;height:420px;right:-100px;top:46%}.bb2 i{background:#f2c94c55;animation-delay:-5s}
+.bb3{width:380px;height:380px;left:30%;bottom:-140px}.bb3 i{background:#8fcf7a55;animation-delay:-9s}
+@keyframes drift{to{transform:translate(50px,-40px) scale(1.15)}}
+.story{background:#eaeedb99}
+.offers{background:linear-gradient(180deg,#f8f8f000,#eef3dc99)}
+
+/* ---------- interactive 3D fruits (only in blank spaces) ---------- */
+.home-page{position:relative;overflow-x:clip}
+.deco{position:absolute;z-index:1;pointer-events:none;width:var(--s);height:var(--s);perspective:700px}
+.deco-obj{display:block;width:100%;height:100%;will-change:transform}
+.deco-hit{display:block;width:100%;height:100%;pointer-events:auto;cursor:pointer;transition:transform .45s cubic-bezier(.2,1.7,.4,1)}
+.deco-hit:hover{transform:scale(1.2) rotate(8deg)}
+.deco-hit svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 16px 12px #102a1c38);animation:dfloat 6s ease-in-out infinite}
+.deco:nth-of-type(2n) .deco-hit svg{animation-duration:7.5s;animation-delay:-2s}
+@keyframes dfloat{50%{transform:translateY(-11px) rotate(3deg)}}
+.gut{display:none}
+@media(min-width:1380px){
+  .gut{display:block;width:min(var(--s),calc((100% - 1200px)/2 - 18px));height:auto;aspect-ratio:1}
+  .gut-l{left:8px}.gut-r{right:8px}
+}
+.sec-head{position:relative}
+@media(max-width:900px){.sec-head .deco,.hero .deco{display:none}}
+
+/* ---------- hero upgrades: spotlight, 3D tilt, bubbles, spinning badge ---------- */
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(520px circle at var(--sx,70%) var(--sy,35%),#ffffff90,transparent 62%);pointer-events:none;z-index:0}
+.hero-art{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .15s ease-out}
+.hero-main{transform:translateZ(50px)}.orbit{transform:translateZ(90px)}
+@keyframes spin{to{rotate:360deg}}
+.spin-badge{position:absolute;left:1%;bottom:4%;width:112px;height:112px;z-index:3;filter:drop-shadow(0 8px 14px #0002);animation:spin 14s linear infinite}
+.spin-badge text{font:800 9.2px 'DM Sans',sans-serif;letter-spacing:.1em;fill:#123b29}
+.hero .bub{position:absolute;bottom:-40px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#ffffff30 60%);border:1px solid #ffffff90;animation:rise3 var(--d) linear infinite;animation-delay:var(--dl);pointer-events:none;z-index:0}
+@keyframes rise3{to{transform:translateY(-640px) translateX(24px);opacity:0}}
+
+/* ---------- animated headings + 3D reveal ---------- */
+.w{display:inline-block}
+.reveal .w{opacity:0}
+.reveal.in .w,.hero .w{animation:wordIn .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--w)*90ms + 120ms)}
+@keyframes wordIn{from{opacity:0;transform:perspective(600px) translateY(34px) rotateX(-70deg)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:perspective(900px) translate3d(0,56px,-90px) rotateX(18deg);transform-origin:50% 100%;transition:opacity .8s ease calc(var(--i,0)*90ms),transform .9s cubic-bezier(.2,.8,.3,1) calc(var(--i,0)*90ms)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- button shine ---------- */
+.btn-primary,.btn-yellow{position:relative;overflow:hidden}
+.btn-primary::after,.btn-yellow::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,#ffffff66,transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}100%{left:140%}}
+
+/* ---------- why freshmart: 3D flip cards ---------- */
+.flip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.flip{height:250px;cursor:pointer;perspective:1100px}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip:hover .flip-in,.flip:focus-visible .flip-in,.flip.on .flip-in{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:26px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
+.flip-front{background:linear-gradient(160deg,#fffef7,#eef4d8);border:1px solid #dfe8c4;box-shadow:0 14px 30px #254d3214}
+.flip-front span{width:64px;height:64px;border-radius:50%;background:var(--lime);color:var(--green);display:grid;place-items:center;box-shadow:0 10px 20px #5f8f2f40;animation:dfloat 4s ease-in-out infinite}
+.flip-front h3{font-size:22px}.flip-front small{font-size:11px;color:#71806e}
+.flip-back{background:linear-gradient(150deg,#16402c,#2b6a45);color:#fff;transform:rotateY(180deg)}
+.flip-back h3{font-size:22px;color:var(--yellow)}.flip-back p{font-size:12px;line-height:1.75;color:#d3e5c9;margin:0}
+
+/* ---------- stats band ---------- */
+.stats-band{position:relative;margin-top:110px;padding:76px 0;color:#fff;background:radial-gradient(circle at 12% 25%,#2b6a45,transparent 40%),radial-gradient(circle at 88% 80%,#2b6a45,transparent 40%),#1d4d36}
+.wave{position:absolute;left:-5%;top:-79px;width:110%;height:80px;animation:waveMove 9s ease-in-out infinite alternate}
+.wave path{fill:#1d4d36}
+@keyframes waveMove{to{transform:translateX(3%)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{text-align:center;padding:32px 16px;border-radius:20px;background:#ffffff12;border:1px solid #ffffff22}
+.stat b{display:block;font:700 clamp(38px,5vw,58px) Fraunces,Georgia,serif;color:var(--yellow);line-height:1}
+.stat span{display:block;margin-top:12px;font-size:11px;font-weight:800;letter-spacing:.1em;color:#d3e5c9;text-transform:uppercase}
+
+/* ---------- how it works ---------- */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;position:relative}
+.how-grid::before{content:'';position:absolute;top:44px;left:17%;right:17%;height:3px;background:repeating-linear-gradient(90deg,#9cc060 0 10px,transparent 10px 20px);background-size:20px 3px;animation:march 1s linear infinite}
+@keyframes march{to{background-position:20px 0}}
+.how-step{text-align:center;position:relative}
+.how-ico{position:relative;width:90px;height:90px;border-radius:50%;margin:0 auto 18px;background:#fffef7;border:3px solid var(--lime);display:grid;place-items:center;color:var(--green);box-shadow:0 14px 28px #254d3220}
+.how-ico em{position:absolute;top:-6px;right:-6px;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font:800 13px/30px 'DM Sans',sans-serif;font-style:normal}
+.how-step h3{font-size:22px;margin-bottom:8px}.how-step p{font-size:13px;line-height:1.8;color:var(--muted);max-width:300px;margin:0 auto}
+
+/* ---------- reviews ---------- */
+.review-card{position:relative;flex:none;width:330px;margin-right:16px;background:#fffef7;border:1px solid #e6ebd6;border-radius:20px;padding:24px;box-shadow:0 12px 28px #254d3214}
+.review-card::before{content:'\201C';position:absolute;right:20px;top:4px;font:700 74px Fraunces,Georgia,serif;color:#e1ecbf}
+.stars{display:flex;gap:2px;color:var(--yellow)}
+.review-card p{font-size:13px;line-height:1.8;color:var(--muted);margin:12px 0 18px}
+.review-card footer{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.review-card footer i{width:38px;height:38px;border-radius:50%;background:var(--lime);color:var(--green);display:grid;place-items:center;font:700 16px Fraunces,Georgia,serif;font-style:normal}
+
+/* ---------- scroll progress + back to top ---------- */
+.progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:200;pointer-events:none}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--yellow),var(--lime));transform-origin:left;transform:scaleX(0)}
+.to-top{position:fixed;right:22px;bottom:22px;z-index:90;width:48px;height:48px;border-radius:50%;border:0;background:var(--deep);color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px #0004;opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:.35s}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}.to-top:hover{background:var(--yellow);color:#3b2d00}
+
+@media(max-width:950px){
+  .flip-grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.how-grid{grid-template-columns:1fr}.how-grid::before{display:none}
+  .spin-badge{width:90px;height:90px}
+}
+@media(max-width:650px){
+  .flip-grid{grid-template-columns:1fr}.flip{height:210px}.review-card{width:280px}.stats-band{padding:56px 0}
+  .intro-logo{width:120px;height:120px}.spin-badge{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.reveal .w{opacity:1;transform:none;animation:none}.deco-hit svg,.bg-blobs i,.spin-badge,.hero .bub,.btn-primary::after,.btn-yellow::after,.how-grid::before,.wave{animation:none}
+}
